@@ -143,6 +143,9 @@ final class ImplicitlyIgnoredAnnotationNames
 
     private const Rector = ['noRector' => true];
 
+    // The Protocol Buffers compiler generates "@type" annotations.
+    private const Protobuf = ['type' => true];
+
     private const StaticAnalysis = [
         // PHPStan, Psalm
         'extends' => true,
@@ -170,6 +173,7 @@ final class ImplicitlyIgnoredAnnotationNames
         + self::PhpCodeSniffer
         + self::Phan
         + self::Rector
+        + self::Protobuf
         + self::StaticAnalysis;
 
     private function __construct()

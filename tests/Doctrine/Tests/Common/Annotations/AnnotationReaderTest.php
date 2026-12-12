@@ -13,6 +13,7 @@ use Doctrine\Tests\Common\Annotations\Fixtures\ClassWithImportedIgnoredAnnotatio
 use Doctrine\Tests\Common\Annotations\Fixtures\ClassWithPHPCodeSnifferAnnotation;
 use Doctrine\Tests\Common\Annotations\Fixtures\ClassWithPhpCsSuppressAnnotation;
 use Doctrine\Tests\Common\Annotations\Fixtures\ClassWithPHPStanGenericsAnnotations;
+use Doctrine\Tests\Common\Annotations\Fixtures\ClassWithTypeAnnotation;
 use Doctrine\Tests\Common\Annotations\Fixtures\IgnoredNamespaces\AnnotatedAtClassLevel;
 use Doctrine\Tests\Common\Annotations\Fixtures\IgnoredNamespaces\AnnotatedAtMethodLevel;
 use Doctrine\Tests\Common\Annotations\Fixtures\IgnoredNamespaces\AnnotatedAtPropertyLevel;
@@ -272,6 +273,14 @@ class AnnotationReaderTest extends AbstractReaderTest
             '::twigTemplateFunctionName() was never imported.'
         );
         self::assertEmpty($reader->getMethodAnnotations($ref->getMethod('twigTemplateFunctionName')));
+    }
+
+    public function testTypeAnnotationIsImplicitlyIgnored(): void
+    {
+        $reader = $this->getReader();
+        $ref    = new ReflectionClass(ClassWithTypeAnnotation::class);
+
+        self::assertEmpty($reader->getPropertyAnnotations($ref->getProperty('name')));
     }
 
     public function testImportedIgnoredAnnotationIsStillIgnored(): void
